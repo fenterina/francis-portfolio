@@ -148,6 +148,7 @@ const personSchema = {
 					if (modalDetail) {
 						card.addEventListener('click', (event: MouseEvent) => {
 							if (isModifiedClick(event)) return;
+							if ((event.target as HTMLElement | null)?.closest('[data-promo-toggle]')) return;
 							event.preventDefault();
 							openPortfolioModal(modalDetail);
 						});
@@ -246,6 +247,51 @@ const personSchema = {
 							},
 							{ passive: true }
 						);
+					});
+
+				const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				document
+					.querySelectorAll<HTMLElement>('[data-promo-card]')
+					.forEach((card) => {
+						if (card.dataset.promoBound === '1') return;
+						card.dataset.promoBound = '1';
+
+						const video = card.querySelector<HTMLVideoElement>('[data-promo-video]');
+						const toggleBtn = card.querySelector<HTMLButtonElement>('[data-promo-toggle]');
+						const label = toggleBtn?.querySelector<HTMLElement>('[data-promo-label]');
+						if (!video) return;
+
+						let pinnedPlaying = false;
+
+						const setPlaying = (active: boolean) => {
+							card.classList.toggle('is-promo-playing', active);
+							toggleBtn?.setAttribute('aria-pressed', active ? 'true' : 'false');
+							if (label) {
+								label.textContent = active ? 'Playing' : 'Promo';
+							}
+							if (active) {
+								video.play().catch(() => {});
+							} else {
+								video.pause();
+								video.currentTime = 0;
+							}
+						};
+
+						if (!prefersReducedMotion) {
+							card.addEventListener('mouseenter', () => {
+								if (!pinnedPlaying) setPlaying(true);
+							});
+							card.addEventListener('mouseleave', () => {
+								if (!pinnedPlaying) setPlaying(false);
+							});
+						}
+
+						toggleBtn?.addEventListener('click', (event) => {
+							event.preventDefault();
+							event.stopPropagation();
+							pinnedPlaying = !pinnedPlaying;
+							setPlaying(pinnedPlaying);
+						});
 					});
 			}
 
