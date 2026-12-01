@@ -650,14 +650,49 @@ export default function PortfolioModals() {
                 ))}
               </div>
 
-              <img
-                className="pm-cs-hero"
-                src={activeCaseStudy.heroImageWebp}
-                alt={activeCaseStudy.heroAlt}
-                width={1400}
-                height={800}
-                decoding="async"
-              />
+              {'heroVideo' in activeCaseStudy && activeCaseStudy.heroVideo ? (
+                <div className="pm-cs-video-wrap">
+                  <video
+                    className="pm-cs-video"
+                    src={activeCaseStudy.heroVideo}
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                </div>
+              ) : (
+                <img
+                  className="pm-cs-hero"
+                  src={activeCaseStudy.heroImageWebp}
+                  alt={activeCaseStudy.heroAlt}
+                  width={1400}
+                  height={800}
+                  decoding="async"
+                />
+              )}
+
+              {'screenshots' in activeCaseStudy &&
+                activeCaseStudy.screenshots &&
+                activeCaseStudy.screenshots.length > 0 && (
+                  <section className="pm-cs-section pm-cs-gallery-section">
+                    <h3>App Screenshots</h3>
+                    <div className="pm-cs-screenshots">
+                      {activeCaseStudy.screenshots.map((shot) => (
+                        <figure key={shot.src} className="pm-cs-shot-card">
+                          <div className="pm-cs-shot-frame">
+                            <img
+                              src={shot.src}
+                              alt={shot.alt}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                          <figcaption>{shot.caption}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </section>
+                )}
 
               <div className="pm-cs-columns">
                 {activeCaseStudy.columns.map((col) => (

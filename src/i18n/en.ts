@@ -22,6 +22,8 @@ export type CaseStudy = {
   heroImage: string;
   heroImageWebp: string;
   heroAlt: string;
+  heroVideo?: string;
+  screenshots?: readonly { src: string; alt: string; caption: string }[];
   closeLabel: string;
   closeAriaLabel: string;
   meta: readonly { label: string; value: string }[];
@@ -294,10 +296,12 @@ export const en = {
         category: "Social sports mobile app",
         status: "In Development",
         description:
-          "A community-driven billiards app for finding local opponents, logging verified matches, tracking skill ratings, and organizing club brackets.",
+          "A social sports app for billiards players to explore verified local halls on a live map, host open match rooms, and chat in real time.",
         tags: ["React Native", "TypeScript", "Supabase", "Expo"],
         preview: "preview-pool-up",
-        previewImage: "/Projects/pool-up-preview.svg",
+        previewImage: "/Projects/pool-up-logo.png",
+        previewVideo: "/Projects/pool-up-promo.mp4",
+        previewIsLogo: true,
         year: "2026",
         href: "/projects/pool-up",
         linkLabel: "View case study",
@@ -305,13 +309,13 @@ export const en = {
       {
         slug: "infinite-towers" as CaseStudySlug,
         title: "Infinite Towers",
-        category: "Roblox game · procedural obby",
+        category: "Roblox RPG · tower raid game",
         status: "In Development",
         description:
-          "An endless vertical climbing experience on Roblox built with modular Luau architecture, procedural tower generation, and responsive cross-device HUDs.",
+          "A dark-fantasy Roblox tower-climbing RPG featuring boss raids, multi-class party combat, modular Luau architecture, and scalable floor progression.",
         tags: ["Roblox Studio", "Luau", "Rojo", "Wally", "Blender"],
         preview: "preview-infinite-towers",
-        previewImage: "/Projects/infinite-towers-preview.svg",
+        previewImage: "/Projects/infinite-towers.jpg",
         year: "2026",
         href: "/projects/infinite-towers",
         linkLabel: "View case study",
@@ -417,93 +421,106 @@ export const en = {
         status: "In Development",
         pageTitle: "Pool Up | Social Sports App for Billiards Case Study",
         pageDescription:
-          "Pool Up is a social sports mobile app for billiards players to find local matches, track ELO skill ratings, and manage club tournaments.",
+          "Pool Up is a social sports mobile app for billiards players to discover verified local pool halls, host open match rooms, and message opponents in real time.",
         canonicalUrl: "https://francisenterina.work/projects/pool-up",
         backLabel: "Back to projects",
         eyebrow: "Case study · Active build",
         title: "Pool Up",
         tagline:
-          "A social sports platform for billiards players to discover open tables, challenge nearby opponents, log verified matches, and climb local club rankings.",
-        heroImage: "/Projects/pool-up-preview.svg",
-        heroImageWebp: "/Projects/pool-up-preview.svg",
-        heroAlt: "Pool Up billiards social sports app interface preview showing live matches, table queues, and player ELO leaderboard",
+          "A social sports platform for billiards players to explore verified local halls on an interactive map, host open match rooms, and coordinate games in real time.",
+        heroImage: "/Projects/pool-up-map.jpg",
+        heroImageWebp: "/Projects/pool-up-map.jpg",
+        heroAlt: "Pool Up interactive billiards hall map and match rooms interface",
+        heroVideo: "/Projects/pool-up-promo.mp4",
+        screenshots: [
+          {
+            src: "/Projects/pool-up-map.jpg",
+            alt: "Pool Up map showing verified pool hall Creek with live 9-ball match rooms",
+            caption: "Interactive venue map, verified halls & open 9-ball match rooms",
+          },
+          {
+            src: "/Projects/pool-up-chat.png",
+            alt: "Pool Up direct messaging interface between players",
+            caption: "Real-time direct chat & player profile connections",
+          },
+        ],
         closeLabel: "Close",
         closeAriaLabel: "Close Pool Up case study",
         meta: [
           { label: "Type", value: "Personal Product · Active Build" },
           { label: "Role", value: "Product Designer & Full-Stack Developer" },
           { label: "Year", value: "2026" },
-          { label: "Focus", value: "Social Sports, Matchmaking & Real-Time Sync" },
+          { label: "Focus", value: "Maps, Match Rooms & Real-Time Chat" },
         ],
         columns: [
           {
             label: "The brief",
-            text: "Local billiards communities still coordinate games through scattered group chats and paper brackets. Finding evenly matched opponents, checking open tables, or tracking long-term win rates takes unnecessary friction.",
+            text: "Local billiards players still coordinate matches across scattered group chats with no easy way to find verified halls, open tables, or evenly matched opponents nearby.",
           },
           {
             label: "What I'm building",
-            text: "I am designing and engineering the end-to-end mobile experience—from player onboarding and quick match logging to dual-confirmed scoring, ELO rating calculations, and hall check-ins backed by a relational real-time database.",
+            text: "I am designing and engineering the end-to-end mobile app—featuring an interactive city map of verified pool halls, hostable match rooms with table format voting, connections, notifications, and live messaging.",
           },
           {
             label: "System design",
-            text: "Structured around clean data integrity: Row Level Security protects match history, opponent confirmation prevents score tampering, and real-time subscriptions keep club feeds, table availability, and live brackets in sync.",
+            text: "Built with real-time database sync and Row Level Security so venue verification, match room rosters, directions, and direct player chats stay fast, accurate, and dependable.",
           },
         ],
         rolesHeading: "Built for the local billiards scene",
         roles: [
           {
-            title: "Casual & Competitive Players",
+            title: "Players & Match Hosts",
             description:
-              "Discover nearby opponents at a similar skill level, challenge friends to 8-ball or 9-ball sets, and build a verified match history.",
+              "Host open 8-ball or 9-ball match rooms by skill tier and time, invite nearby players, and vote on table formats together.",
           },
           {
-            title: "Local Pool Halls & Clubs",
+            title: "Verified Pool Halls",
             description:
-              "Surface open tables, run community leagues, and showcase seasonal leaderboards that keep regulars coming back.",
+              "Pin trusted local venues on the interactive map with verified badges, directions, live match rooms, and player reviews.",
           },
           {
-            title: "Tournament Organizers",
+            title: "Social Connections",
             description:
-              "Spin up seeded knockout or round-robin brackets with live score reporting instead of tracking matches on paper.",
+              "Connect with regular playing partners, jump straight into room or direct chats, and get instant match notifications.",
           },
         ],
         featuresHeading: "Core capabilities in progress",
         features: [
           {
             number: "01",
-            title: "Nearby Matchmaking & Challenges",
+            title: "Interactive Hall Map & Directions",
             description:
-              "Post open 8-Ball, 9-Ball, or 10-Ball table invites by hall, game format, and preferred skill range.",
+              "Browse nearby billiards venues on a dark-mode map with verified badges, filters, and one-tap directions.",
           },
           {
             number: "02",
-            title: "Verified Match Logging & ELO",
+            title: "Open Match Rooms & Hosting",
             description:
-              "Fast rack-by-rack score entry with opponent confirmation and automatic rating updates after each set.",
+              "Host 8-Ball or 9-Ball sessions with skill level tags, start times, open-join slots, and format voting.",
           },
           {
             number: "03",
-            title: "Club & City Leaderboards",
+            title: "Real-Time Room & Direct Chat",
             description:
-              "Live rankings tracking win rate, active streaks, head-to-head records, and break-and-run milestones.",
+              "Coordinate tables, confirm meetups, and message opponents directly inside the app.",
           },
           {
             number: "04",
-            title: "Pool Hall Discovery & Table Status",
+            title: "Hall Verification & Moderation",
             description:
-              "Browse local venues, see active check-ins, and join open table queues before heading out.",
+              "Community-ready venue curation with verification controls and hall reviews for trusted listings.",
           },
           {
             number: "05",
-            title: "Automated Tournament Brackets",
+            title: "Player Profiles & Connections",
             description:
-              "Player registration, skill-based seeding, and live bracket progression for weekend club events.",
+              "Build a billiards profile, follow local regulars, and track your active match network.",
           },
           {
             number: "06",
-            title: "Social Activity Feed & Profiles",
+            title: "Live Alerts & Match Notifications",
             description:
-              "Share match recaps, follow regular playing partners, and maintain a portable player card.",
+              "Stay updated when players join your hosted room, send a message, or start a nearby game.",
           },
         ],
         tags: ["React Native", "TypeScript", "Supabase", "Expo", "PostgreSQL"],
@@ -514,95 +531,95 @@ export const en = {
       "infinite-towers": {
         slug: "infinite-towers",
         status: "In Development",
-        pageTitle: "Infinite Towers | Roblox Procedural Game Case Study",
+        pageTitle: "Infinite Towers | Roblox Dark-Fantasy Tower RPG Case Study",
         pageDescription:
-          "Infinite Towers is an endless vertical climbing game on Roblox engineered with modular Luau, Rojo, Wally, and procedural stage streaming.",
+          "Infinite Towers is a dark-fantasy Roblox tower-climbing RPG featuring boss raids, party combat, and modular Luau engineering.",
         canonicalUrl: "https://francisenterina.work/projects/infinite-towers",
         backLabel: "Back to projects",
         eyebrow: "Case study · Active build",
         title: "Infinite Towers",
         tagline:
-          "An endless vertical climbing experience on Roblox combining procedural tower generation, crisp movement feel, and scalable server-client architecture.",
-        heroImage: "/Projects/infinite-towers-preview.svg",
-        heroImageWebp: "/Projects/infinite-towers-preview.svg",
-        heroAlt: "Infinite Towers Roblox game architecture preview showing procedural vertical tower stages, live altitude HUD, and climber leaderboard",
+          "A dark-fantasy Roblox tower-climbing RPG combining co-op boss raids, distinct combat classes, and scalable server-client Luau architecture.",
+        heroImage: "/Projects/infinite-towers.jpg",
+        heroImageWebp: "/Projects/infinite-towers.jpg",
+        heroAlt: "Infinite Towers Roblox dark-fantasy boss raid key art inside a gothic tower cathedral",
         closeLabel: "Close",
         closeAriaLabel: "Close Infinite Towers case study",
         meta: [
           { label: "Platform", value: "Roblox · Cross-Device (PC & Mobile)" },
-          { label: "Role", value: "Solo Game Developer & Systems Designer" },
+          { label: "Role", value: "Game Developer & Systems Designer" },
           { label: "Year", value: "2026" },
-          { label: "Focus", value: "Procedural Systems, Luau & Game UX" },
+          { label: "Focus", value: "Boss Combat, RPG Systems & Luau" },
         ],
         columns: [
           {
             label: "The brief",
-            text: "Static obstacle towers become predictable once players memorize every jump. Infinite Towers reimagines the genre as an endless climb where each run scales dynamically across themed elevation tiers.",
+            text: "Tower RPGs lose replayability when floors feel repetitive or combat lacks weight. Infinite Towers blends escalating dungeon floors with readable boss mechanics and rewarding party synergy.",
           },
           {
             label: "What I'm building",
-            text: "I am engineering the procedural floor generator, difficulty pacing curves, checkpoint persistence, and responsive HUD systems in typed Luau—paired with custom modular 3D obstacle kits modeled in Blender.",
+            text: "I am engineering the floor progression loop, server-authoritative combat & ability systems, enemy boss phases, and responsive HUDs in typed Luau—paired with custom 3D assets crafted in Blender.",
           },
           {
             label: "Engineering & pipeline",
-            text: "Built with a real software engineering workflow: Rojo syncs Git-tracked source files into Roblox Studio, Wally manages packages, and server-authoritative validation keeps altitude records fair and mobile frame rates smooth.",
+            text: "Built with a structured software engineering workflow: Rojo syncs Git-tracked Luau modules into Roblox Studio, Wally manages dependencies, and server validation keeps combat, loot, and floor saves fair.",
           },
         ],
         rolesHeading: "Three pillars of the core loop",
         roles: [
           {
-            title: "Procedural Stage Assembly",
+            title: "Escalating Dungeon Floors",
             description:
-              "Seeded modular tower chunks stitch together with verified jump clearances, smoothly escalating mechanics across elevation biomes.",
+              "Climb through themed gothic tower chambers where enemy waves, hazards, and boss encounters scale dynamically each tier.",
+          },
+          {
+            title: "Multi-Class Party Combat",
+            description:
+              "Coordinate melee strikers, tanks, archers, and support mages with crisp ability telegraphs, shadow clones, and combo timing.",
           },
           {
             title: "Progression & Replayability",
             description:
-              "Persistent best-floor records, checkpoint milestones, timed speedrun splits, and global altitude leaderboards reward every climb.",
-          },
-          {
-            title: "Mobile-First Feel & Polish",
-            description:
-              "Clean touch-safe HUD layouts, audio-visual jump feedback, and chunk streaming designed to hold 60 FPS on mid-range mobile devices.",
+              "Persistent floor unlocks, gear upgrades, boss drops, and cross-device combat HUDs built for smooth PC and mobile play.",
           },
         ],
         featuresHeading: "Core systems in development",
         features: [
           {
             number: "01",
-            title: "Seeded Procedural Tower Generator",
+            title: "Multi-Phase Boss Encounters",
             description:
-              "Assembles vertical obstacle segments dynamically with weighted difficulty tiers and biome transitions.",
+              "Telegraphed rune attacks, arena hazards, and escalating boss states designed for co-op and solo runs.",
           },
           {
             number: "02",
-            title: "Server-Authoritative Checkpoints",
+            title: "Class & Ability Framework",
             description:
-              "Anti-cheat height validation and DataStore persistence that reliably saves personal best floors and stats.",
+              "Modular Luau combat system supporting melee combos, ranged skills, healing zones, and dash/clone abilities.",
           },
           {
             number: "03",
-            title: "Chunk Streaming & Performance",
+            title: "Server-Authoritative Combat & Saves",
             description:
-              "Streams nearby tower floors in and cleans up distant geometry to keep memory and mobile frame times lean.",
+              "Hit validation, anti-exploit damage checks, and reliable DataStore persistence for floor progress and inventories.",
           },
           {
             number: "04",
-            title: "Live Altitude & Speedrun HUD",
+            title: "Dungeon Floor & Party Scaling",
             description:
-              "Real-time floor counter, run timer, and elevation progress bar tailored cleanly for desktop and touch screens.",
+              "Dynamically tunes encounter pacing and enemy stats based on tower floor tier and active squad size.",
           },
           {
             number: "05",
-            title: "Custom Modular 3D Assets",
+            title: "Custom 3D Worlds & VFX Polish",
             description:
-              "Low-poly architectural obstacle kits and lighting beacons crafted in Blender for visual clarity mid-jump.",
+              "Atmospheric gothic arenas, weapon models, and high-contrast combat telegraphs crafted for clarity mid-fight.",
           },
           {
             number: "06",
             title: "Modern Roblox Dev Pipeline",
             description:
-              "Structured Type-safe Luau modules managed with Git, Rojo, and Wally for maintainable iteration.",
+              "Type-safe Luau modules managed with Git, Rojo, and Wally for clean version control and fast iteration.",
           },
         ],
         tags: ["Roblox Studio", "Luau", "Rojo", "Wally", "Blender"],

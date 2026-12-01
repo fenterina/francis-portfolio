@@ -15,28 +15,64 @@ import { en } from '../i18n/en';
           const isCaseStudy = Boolean(project.slug);
           const isExternalLink = project.href.startsWith('http');
           const isWip = project.status === 'In Development';
-          const isFeatured = index === 0;
+          const isLogo = 'previewIsLogo' in project && Boolean(project.previewIsLogo);
+          const promoVideo =
+            'previewVideo' in project && typeof project.previewVideo === 'string'
+              ? project.previewVideo
+              : null;
 
           return (
             <article
-              class={`project-card${isCaseStudy ? ' interactive-card' : ''}${isFeatured ? ' project-card--featured' : ''}`}
+              class={`project-card${isCaseStudy ? ' interactive-card' : ''}${promoVideo ? ' has-promo-video' : ''}`}
               data-interactive-card={isCaseStudy ? '' : undefined}
               data-project-trigger={isCaseStudy ? project.slug : undefined}
+              data-promo-card={promoVideo ? '' : undefined}
               tabindex={isCaseStudy ? 0 : undefined}
             >
-              <div class={`project-preview ${project.preview}`} aria-hidden="true">
+              <div class={`project-preview ${project.preview}${isLogo ? ' project-preview--logo' : ''}`}>
                 <img
-                  class="project-card-image"
+                  class={`project-card-image${isLogo ? ' project-card-image--logo' : ''}`}
                   src={project.previewImage}
                   alt=""
-                  loading={isFeatured ? 'eager' : 'lazy'}
+                  aria-hidden="true"
+                  loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
+                {promoVideo && (
+                  <video
+                    class="project-card-video"
+                    data-promo-video
+                    src={promoVideo}
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                  />
+                )}
                 {isWip && (
-                  <span class="project-status-badge">
+                  <span class="project-status-badge" aria-hidden="true">
                     <span class="project-status-dot" />
                     {project.status}
                   </span>
+                )}
+                {promoVideo && (
+                  <button
+                    type="button"
+                    class="project-promo-pill"
+                    data-promo-toggle
+                    aria-label={`Preview ${project.title} promo video`}
+                    aria-pressed="false"
+                  >
+                    <svg class="project-promo-icon-play" width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                      <path d="M2.5 1.8 10.2 6l-7.7 4.2V1.8Z" />
+                    </svg>
+                    <svg class="project-promo-icon-pause" width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                      <rect x="2.2" y="1.8" width="2.7" height="8.4" rx="0.8" />
+                      <rect x="7.1" y="1.8" width="2.7" height="8.4" rx="0.8" />
+                    </svg>
+                    <span data-promo-label>Promo</span>
+                  </button>
                 )}
               </div>
               <div class="project-body">
