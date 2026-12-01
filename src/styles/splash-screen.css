@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Opening Splash Screen (Vector Stroke-Draw -> Fill -> Split-Curtain Reveal)
+   Inspired by unipc.ph's exact opening choreography, rendered with
+   Francis Enterina's traced FE + [FRANCIS [ENTERINA] vector mark.
+   ========================================================================== */
+
+html[data-splash="active"],
+html[data-splash="revealing"] {
+  scrollbar-gutter: auto;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html[data-splash="active"] {
+  background-color: #ffffff;
+}
+
+html[data-splash="active"] body,
+html[data-splash="revealing"] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.splash-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html[data-splash="active"] .splash-overlay,
+html[data-splash="revealing"] .splash-overlay {
+  display: block;
+}
+
+html[data-splash="active"] .splash-overlay {
+  animation: splash-failsafe 0.5s ease 5.5s forwards;
+}
+
+html[data-splash="revealing"] .splash-overlay {
+  pointer-events: none;
+}
+
+.splash-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 1px);
+  background: #ffffff;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.splash-panel--left {
+  left: 0;
+}
+
+.splash-panel--right {
+  right: 0;
+}
+
+.splash-logo-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.splash-logo-wrap {
+  width: clamp(248px, 34vw, 348px);
+  max-width: calc(100vw - 48px);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.splash-logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,53 @@
+---
+import { en } from '../i18n/en';
+import {
+  BRAND_LOGO_HEIGHT,
+  BRAND_LOGO_PATHS,
+  BRAND_LOGO_VIEWBOX,
+  BRAND_LOGO_WIDTH,
+} from '../data/brand-logo-paths';
+import '../styles/splash-screen.css';
+---
+
+<div
+  class="splash-overlay"
+  data-splash-overlay
+  data-nosnippet
+  aria-hidden="true"
+>
+  <div class="splash-panel splash-panel--left" data-splash-panel="left"></div>
+  <div class="splash-panel splash-panel--right" data-splash-panel="right"></div>
+
+  <div class="splash-logo-stage">
+    <div class="splash-logo-wrap" data-splash-logo>
+      <svg
+        class="splash-logo-svg"
+        viewBox={BRAND_LOGO_VIEWBOX}
+        width={BRAND_LOGO_WIDTH}
+        height={BRAND_LOGO_HEIGHT}
+        fill="none"
+        role="img"
+        aria-label={en.images.brandLogoAlt}
+      >
+        {
+          BRAND_LOGO_PATHS.map((segment) => (
+            <path
+              data-splash-path
+              d={segment.d}
+              pathLength="1"
+              fill={segment.color}
+              fill-opacity="0"
+              fill-rule="evenodd"
+              stroke={segment.color}
+              stroke-width="1.35"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="1"
+              stroke-dashoffset="1"
+            />
+          ))
+        }
+      </svg>
+    </div>
+  </div>
+</div>

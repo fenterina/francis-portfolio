@@ -7,6 +7,35 @@ export type Certificate = {
   credentialUrl?: string;
 };
 
+export type CaseStudySlug = "red-carpet" | "pool-up" | "infinite-towers";
+
+export type CaseStudy = {
+  slug: CaseStudySlug;
+  status?: string;
+  pageTitle: string;
+  pageDescription: string;
+  canonicalUrl: string;
+  backLabel: string;
+  eyebrow: string;
+  title: string;
+  tagline: string;
+  heroImage: string;
+  heroImageWebp: string;
+  heroAlt: string;
+  closeLabel: string;
+  closeAriaLabel: string;
+  meta: readonly { label: string; value: string }[];
+  columns: readonly { label: string; text: string }[];
+  rolesHeading: string;
+  roles: readonly { title: string; description: string }[];
+  featuresHeading: string;
+  features: readonly { number: string; title: string; description: string }[];
+  tags: readonly string[];
+  githubLabel: string;
+  demoLabel: string;
+  links: { github: string; demo: string };
+};
+
 export const en = {
   language: "en",
   site: {
@@ -118,7 +147,7 @@ export const en = {
     keywords: ["SCALABLE", "USER-CENTRIC", "FUNCTIONAL", "RELIABLE"],
     featuredCard: {
       badge: "FEATURED PROJECT",
-      count: "01 / 01",
+      count: "01 / 03",
       title: "Red Carpet",
       summary:
         "Multi-role wedding planning marketplace & admin dashboard built with React Native, TypeScript, and Supabase.",
@@ -246,18 +275,345 @@ export const en = {
       "A small selection of collaborations, experiments, and digital products made with thoughtful people.",
     items: [
       {
+        slug: "red-carpet" as CaseStudySlug,
         title: "Red Carpet",
         category: "Mobile app + admin dashboard",
+        status: "Shipped",
         description:
           "An all-in-one wedding marketplace connecting couples, planners, and vendors in one clear, coordinated experience.",
         tags: ["React Native", "TypeScript", "Supabase"],
         preview: "preview-red-carpet",
+        previewImage: "/Projects/redCarpetFrontPage.png",
         year: "2026",
         href: "/projects/red-carpet",
         linkLabel: "View case study",
       },
+      {
+        slug: "pool-up" as CaseStudySlug,
+        title: "Pool Up",
+        category: "Social sports mobile app",
+        status: "In Development",
+        description:
+          "A community-driven billiards app for finding local opponents, logging verified matches, tracking skill ratings, and organizing club brackets.",
+        tags: ["React Native", "TypeScript", "Supabase", "Expo"],
+        preview: "preview-pool-up",
+        previewImage: "/Projects/pool-up-preview.svg",
+        year: "2026",
+        href: "/projects/pool-up",
+        linkLabel: "View case study",
+      },
+      {
+        slug: "infinite-towers" as CaseStudySlug,
+        title: "Infinite Towers",
+        category: "Roblox game · procedural obby",
+        status: "In Development",
+        description:
+          "An endless vertical climbing experience on Roblox built with modular Luau architecture, procedural tower generation, and responsive cross-device HUDs.",
+        tags: ["Roblox Studio", "Luau", "Rojo", "Wally", "Blender"],
+        preview: "preview-infinite-towers",
+        previewImage: "/Projects/infinite-towers-preview.svg",
+        year: "2026",
+        href: "/projects/infinite-towers",
+        linkLabel: "View case study",
+      },
     ],
+    caseStudies: {
+      "red-carpet": {
+        slug: "red-carpet",
+        status: "Shipped",
+        pageTitle: "Red Carpet | Wedding Planning App Case Study",
+        pageDescription:
+          "Red Carpet is a multi-role wedding planning marketplace built with React Native, TypeScript and Supabase by Francis Enterina.",
+        canonicalUrl: "https://francisenterina.work/projects/red-carpet",
+        backLabel: "Back to projects",
+        eyebrow: "Case study",
+        title: "Red Carpet",
+        tagline:
+          "An all-in-one wedding planning app that connects couples, wedding planners, and vendors, plus an admin analytics dashboard.",
+        heroImage: "/Projects/redCarpetFrontPage.png",
+        heroImageWebp: "/Projects/redCarpetFrontPage.webp",
+        heroAlt: "Red Carpet mobile app and admin dashboard interface",
+        closeLabel: "Close",
+        closeAriaLabel: "Close Red Carpet case study",
+        meta: [
+          { label: "Company", value: "Anura Innovations" },
+          { label: "Role", value: "Frontend & Backend Developer Intern" },
+          { label: "Year", value: "2026" },
+          { label: "Focus", value: "Mobile product, Marketplace, and Dashboard" },
+        ],
+        columns: [
+          {
+            label: "The brief",
+            text: "Wedding planning is spread across many people and tools. Red Carpet brings couples, planners, and vendors into one marketplace for tasks, vendor booking, guests, and event coordination.",
+          },
+          {
+            label: "What I did",
+            text: "I created the app's frontend and backend components following user experience principles: the couple dashboard, vendor marketplace, activity planner, bookings, guests, and payments. I worked with developers to implement features and ran UI/UX testing and QA on the flows.",
+          },
+          {
+            label: "The result",
+            text: "A mobile app for three roles, plus a companion web dashboard showing real-time app status, an end-to-end user messaging feature, and metrics such as revenue, retention, and monthly active users.",
+          },
+        ],
+        rolesHeading: "Three roles, one platform",
+        roles: [
+          {
+            title: "Couple / Client",
+            description:
+              "Plans and organizes their wedding, books vendors, manages guests, and tracks progress.",
+          },
+          {
+            title: "Wedding Planner",
+            description:
+              "Oversees wedding projects, coordinates vendors, and manages execution.",
+          },
+          {
+            title: "Vendor",
+            description:
+              "Offers wedding services, manages bookings, and fulfills assigned tasks.",
+          },
+        ],
+        featuresHeading: "Key features",
+        features: [
+          {
+            number: "01",
+            title: "Centralized Wedding Dashboard",
+            description:
+              "Set preferences, view curated vendors, and request quotations.",
+          },
+          {
+            number: "02",
+            title: "Integrated Vendor Marketplace",
+            description: "Search, filter, compare, and book vendors.",
+          },
+          {
+            number: "03",
+            title: "Activity Planner",
+            description: "Shared tasks, assignments, and deadline tracking.",
+          },
+          {
+            number: "04",
+            title: "Booking & Project Management",
+            description: "Confirmations, workflows, and leads.",
+          },
+          {
+            number: "05",
+            title: "Guest & Invitation Management",
+            description: "Guest lists, roles, and RSVP tracking.",
+          },
+          {
+            number: "06",
+            title: "Profile, Notifications & Payments",
+            description: "Real-time alerts, payouts, and security controls.",
+          },
+        ],
+        tags: ["React Native", "TypeScript", "Supabase"],
+        githubLabel: "View GitHub",
+        demoLabel: "Live demo",
+        links: { github: "", demo: "" },
+      },
+      "pool-up": {
+        slug: "pool-up",
+        status: "In Development",
+        pageTitle: "Pool Up | Social Sports App for Billiards Case Study",
+        pageDescription:
+          "Pool Up is a social sports mobile app for billiards players to find local matches, track ELO skill ratings, and manage club tournaments.",
+        canonicalUrl: "https://francisenterina.work/projects/pool-up",
+        backLabel: "Back to projects",
+        eyebrow: "Case study · Active build",
+        title: "Pool Up",
+        tagline:
+          "A social sports platform for billiards players to discover open tables, challenge nearby opponents, log verified matches, and climb local club rankings.",
+        heroImage: "/Projects/pool-up-preview.svg",
+        heroImageWebp: "/Projects/pool-up-preview.svg",
+        heroAlt: "Pool Up billiards social sports app interface preview showing live matches, table queues, and player ELO leaderboard",
+        closeLabel: "Close",
+        closeAriaLabel: "Close Pool Up case study",
+        meta: [
+          { label: "Type", value: "Personal Product · Active Build" },
+          { label: "Role", value: "Product Designer & Full-Stack Developer" },
+          { label: "Year", value: "2026" },
+          { label: "Focus", value: "Social Sports, Matchmaking & Real-Time Sync" },
+        ],
+        columns: [
+          {
+            label: "The brief",
+            text: "Local billiards communities still coordinate games through scattered group chats and paper brackets. Finding evenly matched opponents, checking open tables, or tracking long-term win rates takes unnecessary friction.",
+          },
+          {
+            label: "What I'm building",
+            text: "I am designing and engineering the end-to-end mobile experience—from player onboarding and quick match logging to dual-confirmed scoring, ELO rating calculations, and hall check-ins backed by a relational real-time database.",
+          },
+          {
+            label: "System design",
+            text: "Structured around clean data integrity: Row Level Security protects match history, opponent confirmation prevents score tampering, and real-time subscriptions keep club feeds, table availability, and live brackets in sync.",
+          },
+        ],
+        rolesHeading: "Built for the local billiards scene",
+        roles: [
+          {
+            title: "Casual & Competitive Players",
+            description:
+              "Discover nearby opponents at a similar skill level, challenge friends to 8-ball or 9-ball sets, and build a verified match history.",
+          },
+          {
+            title: "Local Pool Halls & Clubs",
+            description:
+              "Surface open tables, run community leagues, and showcase seasonal leaderboards that keep regulars coming back.",
+          },
+          {
+            title: "Tournament Organizers",
+            description:
+              "Spin up seeded knockout or round-robin brackets with live score reporting instead of tracking matches on paper.",
+          },
+        ],
+        featuresHeading: "Core capabilities in progress",
+        features: [
+          {
+            number: "01",
+            title: "Nearby Matchmaking & Challenges",
+            description:
+              "Post open 8-Ball, 9-Ball, or 10-Ball table invites by hall, game format, and preferred skill range.",
+          },
+          {
+            number: "02",
+            title: "Verified Match Logging & ELO",
+            description:
+              "Fast rack-by-rack score entry with opponent confirmation and automatic rating updates after each set.",
+          },
+          {
+            number: "03",
+            title: "Club & City Leaderboards",
+            description:
+              "Live rankings tracking win rate, active streaks, head-to-head records, and break-and-run milestones.",
+          },
+          {
+            number: "04",
+            title: "Pool Hall Discovery & Table Status",
+            description:
+              "Browse local venues, see active check-ins, and join open table queues before heading out.",
+          },
+          {
+            number: "05",
+            title: "Automated Tournament Brackets",
+            description:
+              "Player registration, skill-based seeding, and live bracket progression for weekend club events.",
+          },
+          {
+            number: "06",
+            title: "Social Activity Feed & Profiles",
+            description:
+              "Share match recaps, follow regular playing partners, and maintain a portable player card.",
+          },
+        ],
+        tags: ["React Native", "TypeScript", "Supabase", "Expo", "PostgreSQL"],
+        githubLabel: "View GitHub",
+        demoLabel: "Live demo",
+        links: { github: "", demo: "" },
+      },
+      "infinite-towers": {
+        slug: "infinite-towers",
+        status: "In Development",
+        pageTitle: "Infinite Towers | Roblox Procedural Game Case Study",
+        pageDescription:
+          "Infinite Towers is an endless vertical climbing game on Roblox engineered with modular Luau, Rojo, Wally, and procedural stage streaming.",
+        canonicalUrl: "https://francisenterina.work/projects/infinite-towers",
+        backLabel: "Back to projects",
+        eyebrow: "Case study · Active build",
+        title: "Infinite Towers",
+        tagline:
+          "An endless vertical climbing experience on Roblox combining procedural tower generation, crisp movement feel, and scalable server-client architecture.",
+        heroImage: "/Projects/infinite-towers-preview.svg",
+        heroImageWebp: "/Projects/infinite-towers-preview.svg",
+        heroAlt: "Infinite Towers Roblox game architecture preview showing procedural vertical tower stages, live altitude HUD, and climber leaderboard",
+        closeLabel: "Close",
+        closeAriaLabel: "Close Infinite Towers case study",
+        meta: [
+          { label: "Platform", value: "Roblox · Cross-Device (PC & Mobile)" },
+          { label: "Role", value: "Solo Game Developer & Systems Designer" },
+          { label: "Year", value: "2026" },
+          { label: "Focus", value: "Procedural Systems, Luau & Game UX" },
+        ],
+        columns: [
+          {
+            label: "The brief",
+            text: "Static obstacle towers become predictable once players memorize every jump. Infinite Towers reimagines the genre as an endless climb where each run scales dynamically across themed elevation tiers.",
+          },
+          {
+            label: "What I'm building",
+            text: "I am engineering the procedural floor generator, difficulty pacing curves, checkpoint persistence, and responsive HUD systems in typed Luau—paired with custom modular 3D obstacle kits modeled in Blender.",
+          },
+          {
+            label: "Engineering & pipeline",
+            text: "Built with a real software engineering workflow: Rojo syncs Git-tracked source files into Roblox Studio, Wally manages packages, and server-authoritative validation keeps altitude records fair and mobile frame rates smooth.",
+          },
+        ],
+        rolesHeading: "Three pillars of the core loop",
+        roles: [
+          {
+            title: "Procedural Stage Assembly",
+            description:
+              "Seeded modular tower chunks stitch together with verified jump clearances, smoothly escalating mechanics across elevation biomes.",
+          },
+          {
+            title: "Progression & Replayability",
+            description:
+              "Persistent best-floor records, checkpoint milestones, timed speedrun splits, and global altitude leaderboards reward every climb.",
+          },
+          {
+            title: "Mobile-First Feel & Polish",
+            description:
+              "Clean touch-safe HUD layouts, audio-visual jump feedback, and chunk streaming designed to hold 60 FPS on mid-range mobile devices.",
+          },
+        ],
+        featuresHeading: "Core systems in development",
+        features: [
+          {
+            number: "01",
+            title: "Seeded Procedural Tower Generator",
+            description:
+              "Assembles vertical obstacle segments dynamically with weighted difficulty tiers and biome transitions.",
+          },
+          {
+            number: "02",
+            title: "Server-Authoritative Checkpoints",
+            description:
+              "Anti-cheat height validation and DataStore persistence that reliably saves personal best floors and stats.",
+          },
+          {
+            number: "03",
+            title: "Chunk Streaming & Performance",
+            description:
+              "Streams nearby tower floors in and cleans up distant geometry to keep memory and mobile frame times lean.",
+          },
+          {
+            number: "04",
+            title: "Live Altitude & Speedrun HUD",
+            description:
+              "Real-time floor counter, run timer, and elevation progress bar tailored cleanly for desktop and touch screens.",
+          },
+          {
+            number: "05",
+            title: "Custom Modular 3D Assets",
+            description:
+              "Low-poly architectural obstacle kits and lighting beacons crafted in Blender for visual clarity mid-jump.",
+          },
+          {
+            number: "06",
+            title: "Modern Roblox Dev Pipeline",
+            description:
+              "Structured Type-safe Luau modules managed with Git, Rojo, and Wally for maintainable iteration.",
+          },
+        ],
+        tags: ["Roblox Studio", "Luau", "Rojo", "Wally", "Blender"],
+        githubLabel: "View GitHub",
+        demoLabel: "Live demo",
+        links: { github: "", demo: "" },
+      },
+    } satisfies Record<CaseStudySlug, CaseStudy>,
     redCarpetCaseStudy: {
+      slug: "red-carpet" as CaseStudySlug,
+      status: "Shipped",
       pageTitle: "Red Carpet | Wedding Planning App Case Study",
       pageDescription:
         "Red Carpet is a multi-role wedding planning marketplace built with React Native, TypeScript and Supabase by Francis Enterina.",

@@ -1,4 +1,5 @@
 import { animate, type AnimationPlaybackControls } from 'motion';
+import { SPLASH_DONE_EVENT, SPLASH_REVEAL_EVENT } from './splash-screen';
 
 export const FLUID_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -142,29 +143,56 @@ export function initFluidMotion(): void {
 		).matches;
 
 		// Animate .display-name-wrap rather than #hero-display-name so fitDisplayName()'s scaleX transform stays intact.
+		const runHeroEntrance = (baseDelaySec = 0) => {
+			for (const beat of HERO_BEATS) {
+				const items = Array.from(hero.querySelectorAll<HTMLElement>(beat.selector));
+				for (const item of items) {
+					if (prefersReducedMotion) {
+						runMotion(
+							item,
+							{ opacity: [0, 1] },
+							{ duration: 0.2, delay: baseDelaySec, ease: FLUID_EASE }
+						);
+						continue;
+					}
+					runMotion(
+						item,
+						{ opacity: [0, 1], y: [beat.y, 0] },
+						{
+							duration: beat.duration,
+							delay: baseDelaySec + beat.delay,
+							ease: FLUID_EASE,
+						}
+					);
+				}
+			}
+		};
+
 		for (const beat of HERO_BEATS) {
 			const items = Array.from(hero.querySelectorAll<HTMLElement>(beat.selector));
 			for (const item of items) {
 				item.style.opacity = '0';
-				if (prefersReducedMotion) {
-					runMotion(
-						item,
-						{ opacity: [0, 1] },
-						{ duration: 0.2, delay: 0, ease: FLUID_EASE }
-					);
-					continue;
+				if (!prefersReducedMotion) {
+					item.style.transform = `translateY(${beat.y}px)`;
 				}
-				item.style.transform = `translateY(${beat.y}px)`;
-				runMotion(
-					item,
-					{ opacity: [0, 1], y: [beat.y, 0] },
-					{
-						duration: beat.duration,
-						delay: beat.delay,
-						ease: FLUID_EASE,
-					}
-				);
 			}
+		}
+
+		if (document.documentElement.dataset.splash === 'active') {
+			let started = false;
+			const startAfterSplash = (extraDelaySec: number) => {
+				if (started) return;
+				started = true;
+				runHeroEntrance(extraDelaySec);
+			};
+			window.addEventListener(
+				SPLASH_REVEAL_EVENT,
+				() => startAfterSplash(prefersReducedMotion ? 0 : 0.24),
+				{ once: true }
+			);
+			window.addEventListener(SPLASH_DONE_EVENT, () => startAfterSplash(0), { once: true });
+		} else {
+			runHeroEntrance(0);
 		}
 	}
 

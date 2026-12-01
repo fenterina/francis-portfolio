@@ -1,5 +1,6 @@
 ---
 import Navigation from '../components/Navigation.astro';
+import SplashScreen from '../components/SplashScreen.astro';
 import Hero from '../components/Hero.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
@@ -53,9 +54,15 @@ const personSchema = {
 		<meta name="google-site-verification" content={en.site.googleSiteVerification} />
 		<meta name="theme-color" content={en.metadata.themeColor} />
 		<title>{en.metadata.title}</title>
+		<script is:inline>
+			if (!window.__feSplashPlayed && !window.location.hash) {
+				document.documentElement.dataset.splash = 'active';
+			}
+		</script>
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</head>
 	<body>
+		<SplashScreen />
 		<Navigation />
 		<main>
 			<Hero />
@@ -67,13 +74,14 @@ const personSchema = {
 		<Footer />
 		<PortfolioModals client:load />
 		<script>
+			import { initSplashScreen } from '../scripts/splash-screen';
 			import { initFluidMotion } from '../scripts/fluid-motion';
 			import { initPortraitMosaic } from '../scripts/portrait-mosaic';
-			import { en } from '../i18n/en';
+			import { en, type CaseStudySlug } from '../i18n/en';
 			import type { ModalRequestDetail } from '../components/PortfolioModals';
 
 			let certsPrewarmed = false;
-			let redCarpetPrewarmed = false;
+			const prewarmedCaseStudies = new Set<CaseStudySlug>();
 
 			function openPortfolioModal(detail: ModalRequestDetail) {
 				window.dispatchEvent(new CustomEvent<ModalRequestDetail>('portfolio:open-modal', { detail }));
@@ -90,11 +98,14 @@ const personSchema = {
 				});
 			}
 
-			function resolveModalType(triggerId: string | null | undefined): 'certificates' | 'redcarpet' | null {
+			function resolveModalDetail(triggerId: string | null | undefined): ModalRequestDetail | null {
 				if (!triggerId) return null;
-				if (triggerId === 'certificates-dialog') return 'certificates';
+				if (triggerId === 'certificates-dialog') return { type: 'certificates' };
 				if (triggerId === 'redcarpet-case-study' || triggerId === 'redcarpet-dialog') {
-					return 'redcarpet';
+					return { type: 'case-study', slug: 'red-carpet' };
+				}
+				if (triggerId in en.projects.caseStudies) {
+					return { type: 'case-study', slug: triggerId as CaseStudySlug };
 				}
 				return null;
 			}
@@ -108,6 +119,7 @@ const personSchema = {
 					section.classList.remove('section-reveal', 'is-visible');
 					section.style.opacity = '1';
 				});
+				initSplashScreen();
 				initFluidMotion();
 				initPortraitMosaic();
 
@@ -131,13 +143,13 @@ const personSchema = {
 						window.setTimeout(() => card.classList.remove('is-pressed'), 160);
 					};
 					const triggerId = card.dataset.projectTrigger ?? card.dataset.dialogTrigger;
-					const modalType = resolveModalType(triggerId);
+					const modalDetail = resolveModalDetail(triggerId);
 
-					if (modalType) {
+					if (modalDetail) {
 						card.addEventListener('click', (event: MouseEvent) => {
 							if (isModifiedClick(event)) return;
 							event.preventDefault();
-							openPortfolioModal({ type: modalType });
+							openPortfolioModal(modalDetail);
 						});
 
 						card.querySelectorAll<HTMLAnchorElement>('a').forEach((anchor) => {
@@ -149,7 +161,7 @@ const personSchema = {
 								event.preventDefault();
 								event.stopPropagation();
 								press();
-								openPortfolioModal({ type: modalType });
+								openPortfolioModal(modalDetail);
 							});
 						});
 					}
@@ -159,8 +171,8 @@ const personSchema = {
 						if (event.key === 'Enter' || event.key === ' ') {
 							event.preventDefault();
 							press();
-							if (modalType) {
-								openPortfolioModal({ type: modalType });
+							if (modalDetail) {
+								openPortfolioModal(modalDetail);
 							}
 						}
 					});
@@ -173,7 +185,7 @@ const personSchema = {
 						if (
 							parentCard &&
 							(parentCard === trigger ||
-								resolveModalType(
+								resolveModalDetail(
 									parentCard.dataset.projectTrigger ?? parentCard.dataset.dialogTrigger
 								))
 						) {
@@ -182,15 +194,15 @@ const personSchema = {
 						if (trigger.dataset.projectTriggerBound === '1') return;
 						trigger.dataset.projectTriggerBound = '1';
 
-						const modalType = resolveModalType(trigger.dataset.projectTrigger);
-						if (!modalType) return;
+						const modalDetail = resolveModalDetail(trigger.dataset.projectTrigger);
+						if (!modalDetail) return;
 
 						trigger.addEventListener('click', (event) => {
 							if (event instanceof MouseEvent && isModifiedClick(event)) {
 								return;
 							}
 							event.preventDefault();
-							openPortfolioModal({ type: modalType });
+							openPortfolioModal(modalDetail);
 						});
 					});
 
@@ -226,9 +238,10 @@ const personSchema = {
 									certsPrewarmed = true;
 									prewarmImages(en.skills.certificates.slice(0, 8).map((c) => c.thumb));
 								}
-								if (btn.hasAttribute('data-project-trigger') && !redCarpetPrewarmed) {
-									redCarpetPrewarmed = true;
-									prewarmImages([en.projects.redCarpetCaseStudy.heroImageWebp]);
+								const modalDetail = resolveModalDetail(btn.dataset.projectTrigger);
+								if (modalDetail?.type === 'case-study' && !prewarmedCaseStudies.has(modalDetail.slug)) {
+									prewarmedCaseStudies.add(modalDetail.slug);
+									prewarmImages([en.projects.caseStudies[modalDetail.slug].heroImageWebp]);
 								}
 							},
 							{ passive: true }
