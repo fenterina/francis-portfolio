@@ -1,10 +1,18 @@
 ---
 import '../../styles/global.css';
 import Navigation from '../../components/Navigation.astro';
-import { en } from '../../i18n/en';
+import { en, type CaseStudySlug } from '../../i18n/en';
 import { ClientRouter } from 'astro:transitions';
 
-const caseStudy = en.projects.redCarpetCaseStudy;
+export function getStaticPaths() {
+	return (Object.keys(en.projects.caseStudies) as CaseStudySlug[]).map((slug) => ({
+		params: { slug },
+	}));
+}
+
+const { slug } = Astro.params;
+const caseStudy = en.projects.caseStudies[slug as CaseStudySlug];
+const isWip = caseStudy.status === 'In Development';
 ---
 
 <html lang={en.language}>
@@ -48,7 +56,15 @@ const caseStudy = en.projects.redCarpetCaseStudy;
 						<span class="btn-roll-clone" aria-hidden="true">{caseStudy.backLabel}</span>
 					</span>
 				</a>
-				<p class="eyebrow">{caseStudy.eyebrow}</p>
+				<div class="case-study-eyebrow-row">
+					<p class="eyebrow">{caseStudy.eyebrow}</p>
+					{isWip && (
+						<span class="case-study-status-pill">
+							<span class="project-status-dot" aria-hidden="true" />
+							{caseStudy.status}
+						</span>
+					)}
+				</div>
 				<h1>{caseStudy.title}</h1>
 				<p class="project-dialog-lede">{caseStudy.tagline}</p>
 				<div class="project-dialog-facts">

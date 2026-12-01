@@ -6,19 +6,20 @@ import {
   motion,
   useReducedMotion,
 } from 'motion/react';
-import { en, type Certificate } from '../i18n/en';
+import { en, type CaseStudySlug, type Certificate } from '../i18n/en';
 import { tools, type Tool } from '../data/tools';
 import '../styles/portfolio-modals.css';
 
 export type ModalRequestDetail =
   | { type: 'certificates' }
   | { type: 'tools'; toolName?: string }
-  | { type: 'redcarpet' };
+  | { type: 'redcarpet' }
+  | { type: 'case-study'; slug: CaseStudySlug };
 
 type ActiveModalState =
   | { type: 'certificates' }
   | { type: 'tools'; toolName?: string; triggerCount: number }
-  | { type: 'redcarpet' };
+  | { type: 'case-study'; slug: CaseStudySlug };
 
 interface LightboxState {
   items: Certificate[];
@@ -322,7 +323,9 @@ export default function PortfolioModals() {
       } else if (detail.type === 'certificates') {
         setActiveModal({ type: 'certificates' });
       } else if (detail.type === 'redcarpet') {
-        setActiveModal({ type: 'redcarpet' });
+        setActiveModal({ type: 'case-study', slug: 'red-carpet' });
+      } else if (detail.type === 'case-study') {
+        setActiveModal({ type: 'case-study', slug: detail.slug });
       }
     };
 
@@ -491,7 +494,10 @@ export default function PortfolioModals() {
 
   const certsCopy = en.skills.certificatesDialog;
   const toolsCopy = en.skills.toolsDialog;
-  const redcarpet = en.projects.redCarpetCaseStudy;
+  const activeCaseStudy =
+    activeModal?.type === 'case-study'
+      ? en.projects.caseStudies[activeModal.slug]
+      : null;
   const currentLightboxCert = lightboxState ? lightboxState.items[lightboxState.index] : null;
 
   return createPortal(
@@ -612,25 +618,31 @@ export default function PortfolioModals() {
             </WhiteModalShell>
           )}
 
-          {activeModal?.type === 'redcarpet' && (
+          {activeCaseStudy && (
             <WhiteModalShell
-              key="redcarpet-modal"
+              key={`case-study-modal-${activeCaseStudy.slug}`}
               titleId={caseStudyTitleId}
-              closeLabel={redcarpet.closeLabel}
-              closeAriaLabel={redcarpet.closeAriaLabel}
+              closeLabel={activeCaseStudy.closeLabel}
+              closeAriaLabel={activeCaseStudy.closeAriaLabel}
               onClose={closeAllModals}
               sheetClassName="pm-sheet--case-study"
               sheetRef={primarySheetRef}
               closeBtnRef={primaryCloseRef}
               scrollRef={primaryScrollRef}
             >
+              {activeCaseStudy.status === 'In Development' && (
+                <span className="pm-cs-status-pill">
+                  <span className="pm-cs-status-dot" aria-hidden="true" />
+                  {activeCaseStudy.status}
+                </span>
+              )}
               <h2 id={caseStudyTitleId} className="pm-title">
-                {redcarpet.title}
+                {activeCaseStudy.title}
               </h2>
-              <p className="pm-lede">{redcarpet.tagline}</p>
+              <p className="pm-lede">{activeCaseStudy.tagline}</p>
 
               <div className="pm-cs-facts">
-                {redcarpet.meta.map((item) => (
+                {activeCaseStudy.meta.map((item) => (
                   <div key={item.label}>
                     <span>{item.label}</span>
                     <strong>{item.value}</strong>
@@ -640,15 +652,15 @@ export default function PortfolioModals() {
 
               <img
                 className="pm-cs-hero"
-                src={redcarpet.heroImageWebp}
-                alt={redcarpet.heroAlt}
+                src={activeCaseStudy.heroImageWebp}
+                alt={activeCaseStudy.heroAlt}
                 width={1400}
                 height={800}
                 decoding="async"
               />
 
               <div className="pm-cs-columns">
-                {redcarpet.columns.map((col) => (
+                {activeCaseStudy.columns.map((col) => (
                   <div key={col.label}>
                     <span>{col.label}</span>
                     <p>{col.text}</p>
@@ -657,9 +669,9 @@ export default function PortfolioModals() {
               </div>
 
               <section className="pm-cs-section">
-                <h3>{redcarpet.rolesHeading}</h3>
+                <h3>{activeCaseStudy.rolesHeading}</h3>
                 <div className="pm-cs-roles">
-                  {redcarpet.roles.map((role) => (
+                  {activeCaseStudy.roles.map((role) => (
                     <article key={role.title} className="pm-cs-role-card">
                       <h4>{role.title}</h4>
                       <p>{role.description}</p>
@@ -669,9 +681,9 @@ export default function PortfolioModals() {
               </section>
 
               <section className="pm-cs-section">
-                <h3>{redcarpet.featuresHeading}</h3>
+                <h3>{activeCaseStudy.featuresHeading}</h3>
                 <div className="pm-cs-features">
-                  {redcarpet.features.map((feat) => (
+                  {activeCaseStudy.features.map((feat) => (
                     <article key={feat.number} className="pm-cs-feature-item">
                       <b>{feat.number}</b>
                       <div>
@@ -685,7 +697,7 @@ export default function PortfolioModals() {
 
               <footer className="pm-cs-footer">
                 <div className="pm-cs-tags">
-                  {redcarpet.tags.map((tag) => (
+                  {activeCaseStudy.tags.map((tag) => (
                     <span key={tag} className="pm-cs-tag">
                       {tag}
                     </span>

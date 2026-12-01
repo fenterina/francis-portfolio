@@ -1,3 +1,5 @@
+import { SPLASH_DONE_EVENT, SPLASH_REVEAL_EVENT } from './splash-screen';
+
 interface Point {
 	x: number;
 	y: number;
@@ -978,6 +980,7 @@ export function initPortraitMosaic(): void {
 	let isInView =
 		heroRect.height === 0 || (heroRect.bottom > 0 && heroRect.top < window.innerHeight);
 	let isModalOpen = document.documentElement.classList.contains('modal-open');
+	let isSplashHolding = document.documentElement.dataset.splash === 'active';
 	let elapsedMs = 0;
 	let lastTickMs = performance.now();
 
@@ -1119,7 +1122,7 @@ export function initPortraitMosaic(): void {
 
 	const tick = (now: number): void => {
 		rafId = null;
-		if (disposed || !scene || !isInView || document.hidden || isModalOpen) return;
+		if (disposed || !scene || !isInView || document.hidden || isModalOpen || isSplashHolding) return;
 
 		const wallDtMs = Math.max(0, Math.min(now - lastTickMs, 250));
 		const springDtMs = Math.max(0, Math.min(now - lastTickMs, 64));
@@ -1135,7 +1138,7 @@ export function initPortraitMosaic(): void {
 	};
 
 	const wakeLoop = (): void => {
-		if (disposed || !scene || !isInView || document.hidden || isModalOpen) return;
+		if (disposed || !scene || !isInView || document.hidden || isModalOpen || isSplashHolding) return;
 		if (rafId !== null) return;
 		lastTickMs = performance.now();
 		rafId = requestAnimationFrame(tick);
@@ -1207,6 +1210,22 @@ export function initPortraitMosaic(): void {
 		},
 		{ signal: abortController.signal }
 	);
+
+	const releaseSplashHold = (): void => {
+		if (!isSplashHolding) return;
+		isSplashHolding = false;
+		lastTickMs = performance.now();
+		wakeLoop();
+	};
+
+	window.addEventListener(SPLASH_REVEAL_EVENT, releaseSplashHold, {
+		once: true,
+		signal: abortController.signal,
+	});
+	window.addEventListener(SPLASH_DONE_EVENT, releaseSplashHold, {
+		once: true,
+		signal: abortController.signal,
+	});
 
 	hero.addEventListener(
 		'pointermove',

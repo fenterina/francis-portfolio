@@ -1506,7 +1506,9 @@ button {
 }
 
 .project-card {
-  grid-column: span 5;
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid #d5dfed;
   border-radius: var(--radius-md);
@@ -1519,9 +1521,33 @@ button {
     opacity var(--dur-ui) var(--ease-out);
 }
 
-.project-card:first-child,
-.project-card:last-child {
-  grid-column: span 7;
+.project-card--featured {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+}
+
+.project-card--featured .project-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 3vw, 38px);
+}
+
+.project-card--featured .project-body h3 {
+  font-size: clamp(1.6rem, 2.5vw, 1.95rem);
+}
+
+@media (max-width: 900px) {
+  .project-card--featured {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card--featured .project-preview {
+    min-height: 250px;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1534,41 +1560,105 @@ button {
     border-color: rgba(65, 105, 225, 0.36);
     box-shadow: 0 20px 44px rgba(21, 27, 84, 0.14);
   }
+
+  .project-card:hover .project-card-image {
+    transform: scale(1.025);
+  }
 }
 
 .project-preview {
   position: relative;
-  min-height: 260px;
+  min-height: 250px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  padding: 24px;
-  display: grid;
-  place-items: center;
+  padding: 0;
+  display: block;
+  background: #0b1128;
+}
+
+.project-preview::before {
+  content: none;
+}
+
+.project-card--featured .project-preview {
+  min-height: 320px;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.project-card-image,
+.red-carpet-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out);
 }
 
 .preview-red-carpet {
-  min-height: 330px;
-  padding: 0;
   background: #10193a;
-  display: block;
 }
 
-.red-carpet-card-image {
-  width: 100%;
-  height: 100%;
-  min-height: 330px;
-  object-fit: cover;
+.preview-pool-up {
+  background: linear-gradient(155deg, #081326 0%, #0a282d 100%);
 }
 
 .preview-infinite-towers {
-  background: linear-gradient(155deg, #0b1128 0%, #17275c 100%);
+  background: linear-gradient(155deg, #070c1f 0%, #1a2c6b 100%);
 }
 
-.preview-portfolio {
-  background: linear-gradient(155deg, #dce7ff 0%, #eaf1fb 100%);
+.project-status-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  border-radius: 9999px;
+  background: rgba(8, 16, 38, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6f0ff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
-.preview-academic {
-  background: linear-gradient(155deg, #12214f 0%, #244594 100%);
+.project-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+}
+
+.case-study-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.case-study-eyebrow-row .eyebrow {
+  margin-bottom: 0;
+}
+
+.case-study-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .project-art-svg {
@@ -1580,6 +1670,9 @@ button {
 }
 
 .project-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   padding: 24px 26px 26px;
 }
 
@@ -1669,7 +1762,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 18px;
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .tag {
@@ -2329,9 +2423,17 @@ button {
   }
 
   .project-card,
+  .project-card--featured,
   .project-card:first-child,
   .project-card:last-child {
     grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card--featured .project-preview {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
   }
 }
 

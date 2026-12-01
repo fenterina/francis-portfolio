@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" fill="none">
+  <defs>
+    <linearGradient id="pu-bg" x1="0" y1="0" x2="1400" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081326"/>
+      <stop offset="52%" stop-color="#0D1F3C"/>
+      <stop offset="100%" stop-color="#0A282D"/>
+    </linearGradient>
+    <radialGradient id="pu-glow-felt" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 440) rotate(130) scale(560 420)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#0F766E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pu-glow-royal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(360 220) rotate(35) scale(480 340)">
+      <stop offset="0%" stop-color="#4169E1" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pu-phone" x1="510" y1="78" x2="890" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132245"/>
+      <stop offset="100%" stop-color="#0B142C"/>
+    </linearGradient>
+    <linearGradient id="pu-felt-card" x1="546" y1="210" x2="854" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D5C4B"/>
+      <stop offset="100%" stop-color="#083B33"/>
+    </linearGradient>
+    <linearGradient id="pu-pill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="pu-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15254B" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0D1936" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="pu-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#030712" flood-opacity="0.52"/>
+    </filter>
+    <pattern id="pu-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(169,186,242,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas & Atmospheric Lighting -->
+  <rect width="1400" height="800" fill="url(#pu-bg)"/>
+  <rect width="1400" height="800" fill="url(#pu-grid)"/>
+  <rect width="1400" height="800" fill="url(#pu-glow-felt)"/>
+  <rect width="1400" height="800" fill="url(#pu-glow-royal)"/>
+
+  <!-- Subtle Billiards Table Rail & Pocket Geometry in Background -->
+  <g opacity="0.22" stroke="#34D399" stroke-width="1.5">
+    <rect x="86" y="72" width="1228" height="656" rx="46" stroke-dasharray="6 10"/>
+    <circle cx="118" cy="104" r="18"/>
+    <circle cx="700" cy="88" r="16"/>
+    <circle cx="1282" cy="104" r="18"/>
+    <circle cx="118" cy="696" r="18"/>
+    <circle cx="700" cy="712" r="16"/>
+    <circle cx="1282" cy="696" r="18"/>
+    <line x1="700" y1="104" x2="700" y2="696" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- Left Floating Card: Live Matchmaking & Table Queue -->
+  <g filter="url(#pu-shadow)">
+    <rect x="114" y="168" width="332" height="236" rx="22" fill="url(#pu-card)" stroke="rgba(169,186,242,0.22)" stroke-width="1.5"/>
+    <rect x="140" y="196" width="108" height="24" rx="12" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.4)"/>
+    <circle cx="156" cy="208" r="4" fill="#34D399"/>
+    <text x="168" y="212" fill="#A7F3D0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">OPEN TABLES</text>
+
+    <text x="140" y="252" fill="#F5F8FF" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Break Room Hall</text>
+    <text x="140" y="274" fill="#94A8CE" font-family="system-ui, -apple-system, sans-serif" font-size="13">9-Ball Race to 7 · 0.8 km away</text>
+
+    <!-- Table slots -->
+    <rect x="140" y="294" width="280" height="40" rx="11" fill="rgba(11,17,40,0.65)" stroke="rgba(169,186,242,0.15)"/>
+    <circle cx="162" cy="314" r="9" fill="#10B981"/>
+    <text x="162" y="318" text-anchor="middle" fill="#06281E" font-family="system-ui, sans-serif" font-size="10" font-weight="800">9</text>
+    <text x="182" y="318" fill="#E6EEFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Table 04 · 1 spot left</text>
+    <rect x="352" y="303" width="56" height="22" rx="11" fill="#4169E1"/>
+    <text x="380" y="318" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Join</text>
+
+    <rect x="140" y="344" width="280" height="40" rx="11" fill="rgba(11,17,40,0.45)" stroke="rgba(169,186,242,0.12)"/>
+    <circle cx="162" cy="364" r="9" fill="#0F172A" stroke="#F5F8FF" stroke-width="1.5"/>
+    <text x="162" y="368" text-anchor="middle" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="10" font-weight="800">8</text>
+    <text x="182" y="368" fill="#C9D8F7" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Table 07 · Casual 8-Ball</text>
+    <text x="380" y="368" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="600">2/2</text>
+  </g>
+
+  <!-- Left Lower Card: Skill Rating / ELO Trend -->
+  <g filter="url(#pu-shadow)">
+    <rect x="138" y="438" width="308" height="206" rx="22" fill="url(#pu-card)" stroke="rgba(169,186,242,0.2)" stroke-width="1.5"/>
+    <text x="164" y="472" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.08em">PLAYER RATING</text>
+    <text x="164" y="514" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="36" font-weight="800">1,640</text>
+    <rect x="272" y="490" width="66" height="24" rx="12" fill="rgba(16,185,129,0.18)"/>
+    <text x="305" y="506" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">+42 ELO</text>
+    <!-- Sparkline -->
+    <path d="M164 600 L206 584 L248 590 L290 562 L334 568 L376 540 L418 528" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M164 600 L206 584 L248 590 L290 562 L334 568 L376 540 L418 528 L418 616 L164 616 Z" fill="rgba(52,211,153,0.12)"/>
+    <circle cx="418" cy="528" r="5" fill="#34D399" stroke="#081326" stroke-width="2"/>
+  </g>
+
+  <!-- Center Hero Mobile Phone: Pool Up App -->
+  <g filter="url(#pu-shadow)">
+    <rect x="506" y="66" width="388" height="668" rx="44" fill="url(#pu-phone)" stroke="rgba(169,186,242,0.36)" stroke-width="2"/>
+    <rect x="520" y="80" width="360" height="640" rx="34" fill="#0A1328" stroke="rgba(169,186,242,0.12)"/>
+    <!-- Notch / Dynamic Island -->
+    <rect x="646" y="96" width="108" height="22" rx="11" fill="#050A17"/>
+
+    <!-- Top App Bar -->
+    <circle cx="556" cy="148" r="14" fill="#10B981"/>
+    <circle cx="556" cy="148" r="6" fill="#F5F8FF"/>
+    <text x="580" y="153" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.02em">Pool Up</text>
+    <rect x="772" y="135" width="84" height="26" rx="13" fill="rgba(65,105,225,0.22)" stroke="rgba(169,186,242,0.3)"/>
+    <text x="814" y="152" text-anchor="middle" fill="#A9BAF2" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Iligan Club</text>
+
+    <!-- Felt Match Hero Banner inside Phone -->
+    <rect x="542" y="182" width="316" height="190" rx="22" fill="url(#pu-felt-card)" stroke="rgba(52,211,153,0.38)" stroke-width="1.5"/>
+    <!-- Decorative Rack of Balls -->
+    <g transform="translate(768 258)">
+      <circle cx="0" cy="0" r="12" fill="#FBBF24"/>
+      <circle cx="22" cy="-12" r="12" fill="#3B82F6"/>
+      <circle cx="22" cy="12" r="12" fill="#EF4444"/>
+      <circle cx="44" cy="-24" r="12" fill="#A855F7"/>
+      <circle cx="44" cy="0" r="12" fill="#0F172A" stroke="#F5F8FF" stroke-width="1.5"/>
+      <text x="44" y="4" text-anchor="middle" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="10" font-weight="800">8</text>
+      <circle cx="44" cy="24" r="12" fill="#10B981"/>
+      <!-- Cue ball -->
+      <circle cx="-48" cy="14" r="12" fill="#F8FAFC"/>
+      <line x1="-112" y1="32" x2="-62" y2="18" stroke="#E2C799" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <rect x="562" y="200" width="96" height="22" rx="11" fill="rgba(5,15,28,0.45)"/>
+    <text x="610" y="215" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.06em">LIVE MATCH</text>
+    <text x="562" y="250" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">8-Ball League</text>
+    <text x="562" y="274" fill="#C2EFE0" font-family="system-ui, sans-serif" font-size="13">Rack 6 of 9 · Verified Score</text>
+
+    <!-- Score Pill -->
+    <rect x="562" y="302" width="160" height="48" rx="14" fill="rgba(6,18,32,0.68)" stroke="rgba(110,231,183,0.28)"/>
+    <text x="594" y="332" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="800">4</text>
+    <text x="642" y="330" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">VS</text>
+    <text x="690" y="332" text-anchor="middle" fill="#A9BAF2" font-family="system-ui, sans-serif" font-size="20" font-weight="800">2</text>
+
+    <!-- Quick Action Pills -->
+    <rect x="542" y="390" width="152" height="44" rx="14" fill="#4169E1"/>
+    <text x="618" y="417" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">+ Log Match</text>
+    <rect x="706" y="390" width="152" height="44" rx="14" fill="rgba(65,105,225,0.16)" stroke="rgba(169,186,242,0.28)"/>
+    <text x="782" y="417" text-anchor="middle" fill="#DCE6FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Find Opponent</text>
+
+    <!-- Recent Feed Items -->
+    <text x="544" y="468" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">CLUB FEED</text>
+
+    <rect x="542" y="482" width="316" height="68" rx="16" fill="#111E3D" stroke="rgba(169,186,242,0.14)"/>
+    <circle cx="574" cy="516" r="16" fill="#25429E"/>
+    <text x="574" y="521" text-anchor="middle" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">FE</text>
+    <text x="602" y="511" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Francis won 9-Ball vs Marco</text>
+    <text x="602" y="531" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="12">Break &amp; Run · +18 ELO · 12m ago</text>
+
+    <rect x="542" y="562" width="316" height="68" rx="16" fill="#111E3D" stroke="rgba(169,186,242,0.14)"/>
+    <circle cx="574" cy="596" r="16" fill="#0F766E"/>
+    <text x="574" y="601" text-anchor="middle" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">KR</text>
+    <text x="602" y="591" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Weekend 8-Ball Bracket Open</text>
+    <text x="602" y="611" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="12">14 / 16 players registered</text>
+
+    <!-- Bottom Tab Bar -->
+    <rect x="542" y="650" width="316" height="48" rx="24" fill="#0F1B38" stroke="rgba(169,186,242,0.18)"/>
+    <circle cx="590" cy="674" r="6" fill="#34D399"/>
+    <circle cx="663" cy="674" r="5" fill="#475D8F"/>
+    <circle cx="737" cy="674" r="5" fill="#475D8F"/>
+    <circle cx="810" cy="674" r="5" fill="#475D8F"/>
+  </g>
+
+  <!-- Right Floating Card: Club Leaderboard -->
+  <g filter="url(#pu-shadow)">
+    <rect x="954" y="156" width="332" height="278" rx="22" fill="url(#pu-card)" stroke="rgba(169,186,242,0.22)" stroke-width="1.5"/>
+    <text x="980" y="192" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.08em">CITY LEADERBOARD</text>
+    <text x="980" y="218" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Season 01 Standings</text>
+
+    <!-- Row 1 -->
+    <rect x="980" y="236" width="280" height="50" rx="12" fill="rgba(65,105,225,0.2)" stroke="rgba(169,186,242,0.3)"/>
+    <text x="998" y="266" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="14" font-weight="800">01</text>
+    <text x="1032" y="258" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Francis E.</text>
+    <text x="1032" y="275" fill="#A9BAF2" font-family="system-ui, sans-serif" font-size="11">74% Win Rate · 6 streak</text>
+    <text x="1244" y="266" text-anchor="end" fill="#34D399" font-family="system-ui, sans-serif" font-size="13" font-weight="800">1,640</text>
+
+    <!-- Row 2 -->
+    <rect x="980" y="296" width="280" height="50" rx="12" fill="rgba(11,17,40,0.52)" stroke="rgba(169,186,242,0.12)"/>
+    <text x="998" y="326" fill="#A9BAF2" font-family="system-ui, sans-serif" font-size="14" font-weight="800">02</text>
+    <text x="1032" y="318" fill="#E6EEFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Marco D.</text>
+    <text x="1032" y="335" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="11">69% Win Rate · 3 streak</text>
+    <text x="1244" y="326" text-anchor="end" fill="#DCE6FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1,592</text>
+
+    <!-- Row 3 -->
+    <rect x="980" y="356" width="280" height="50" rx="12" fill="rgba(11,17,40,0.42)" stroke="rgba(169,186,242,0.1)"/>
+    <text x="998" y="386" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="14" font-weight="800">03</text>
+    <text x="1032" y="378" fill="#E6EEFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Kenji R.</text>
+    <text x="1032" y="395" fill="#8EA6D6" font-family="system-ui, sans-serif" font-size="11">66% Win Rate · 2 streak</text>
+    <text x="1244" y="386" text-anchor="end" fill="#DCE6FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1,548</text>
+  </g>
+
+  <!-- Right Lower Card: Bracket Preview -->
+  <g filter="url(#pu-shadow)">
+    <rect x="954" y="468" width="308" height="176" rx="22" fill="url(#pu-card)" stroke="rgba(52,211,153,0.26)" stroke-width="1.5"/>
+    <text x="980" y="502" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.08em">TOURNAMENT BRACKET</text>
+    <text x="980" y="528" fill="#F5F8FF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Auto-Seeded Knockout</text>
+    <!-- Bracket Lines -->
+    <g stroke="#4169E1" stroke-width="2" stroke-linecap="round">
+      <rect x="980" y="550" width="76" height="24" rx="6" fill="rgba(65,105,225,0.18)" stroke="rgba(169,186,242,0.35)" stroke-width="1.2"/>
+      <rect x="980" y="592" width="76" height="24" rx="6" fill="rgba(11,17,40,0.6)" stroke="rgba(169,186,242,0.2)" stroke-width="1.2"/>
+      <path d="M1056 562 H1082 V604 H1056" fill="none"/>
+      <line x1="1082" y1="583" x2="1114" y2="583"/>
+      <rect x="1114" y="568" width="120" height="30" rx="8" fill="rgba(16,185,129,0.2)" stroke="#34D399" stroke-width="1.5"/>
+    </g>
+    <text x="1174" y="587" text-anchor="middle" fill="#A7F3D0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Finals · Table 1</text>
+  </g>
+</svg>
