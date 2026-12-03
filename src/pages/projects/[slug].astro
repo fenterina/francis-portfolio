@@ -13,6 +13,12 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const caseStudy = en.projects.caseStudies[slug as CaseStudySlug];
 const isWip = caseStudy.status === 'In Development';
+const isDesktopHero = 'heroLayout' in caseStudy && caseStudy.heroLayout === 'desktop';
+const isDesktopShots = 'screenshotLayout' in caseStudy && caseStudy.screenshotLayout === 'desktop';
+const actionLinks = [
+	{ href: caseStudy.links.github, label: caseStudy.githubLabel, variant: 'button-ghost' },
+	{ href: caseStudy.links.demo, label: caseStudy.demoLabel, variant: 'button-primary' },
+].filter((link) => Boolean(link.href));
 ---
 
 <html lang={en.language}>
@@ -83,14 +89,18 @@ const isWip = caseStudy.status === 'In Development';
 						></video>
 					</div>
 				) : (
-					<img class="case-study-hero" src={caseStudy.heroImage} alt={caseStudy.heroAlt} />
+					<img
+						class={`case-study-hero${isDesktopHero ? ' case-study-hero--desktop' : ''}`}
+						src={caseStudy.heroImage}
+						alt={caseStudy.heroAlt}
+					/>
 				)}
 				{'screenshots' in caseStudy && caseStudy.screenshots && caseStudy.screenshots.length > 0 && (
 					<section class="case-study-section">
 						<div class="case-study-section-heading">
 							<h2>App Screenshots</h2>
 						</div>
-						<div class="case-study-screenshots">
+						<div class={`case-study-screenshots${isDesktopShots ? ' case-study-screenshots--desktop' : ''}`}>
 							{caseStudy.screenshots.map((shot) => (
 								<figure class="case-study-shot-card">
 									<div class="case-study-shot-frame">
@@ -139,9 +149,36 @@ const isWip = caseStudy.status === 'In Development';
 						))}
 					</div>
 				</section>
-				<div class="tag-row">
-					{caseStudy.tags.map((tag) => <span class="tag">{tag}</span>)}
-				</div>
+				<footer class="case-study-footer">
+					<div class="tag-row">
+						{caseStudy.tags.map((tag) => <span class="tag">{tag}</span>)}
+					</div>
+					{actionLinks.length > 0 && (
+						<div class="case-study-links">
+							{actionLinks.map((link) => (
+								<a
+									class={`button ${link.variant} case-study-link-btn`}
+									href={link.href}
+									target="_blank"
+									rel="noreferrer"
+								>
+									<span class="btn-roll-mask">
+										<span class="btn-roll-primary">{link.label}</span>
+										<span class="btn-roll-clone" aria-hidden="true">{link.label}</span>
+									</span>
+									<span class="btn-icon-roll btn-icon-roll--right" aria-hidden="true">
+										<svg class="icon-svg btn-icon-primary" width="14" height="14" viewBox="0 0 16 16" fill="none">
+											<path d="M4.75 11.25 11.25 4.75m0 0H5.75m5.5 0v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+										<svg class="icon-svg btn-icon-clone" width="14" height="14" viewBox="0 0 16 16" fill="none">
+											<path d="M4.75 11.25 11.25 4.75m0 0H5.75m5.5 0v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+									</span>
+								</a>
+							))}
+						</div>
+					)}
+				</footer>
 			</div>
 		</main>
 		<script>

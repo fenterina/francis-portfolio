@@ -90,6 +90,42 @@ function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
+function CaseStudyLinkButton({
+  href,
+  label,
+  primary = false,
+}: {
+  href: string;
+  label: string;
+  primary?: boolean;
+}) {
+  return (
+    <a
+      className={`pm-cs-link-btn${primary ? ' pm-cs-link-btn--primary' : ''}`}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <span className="btn-roll-mask">
+        <span className="btn-roll-primary">{label}</span>
+        <span className="btn-roll-clone" aria-hidden="true">
+          {label}
+        </span>
+      </span>
+      <span className="pm-cs-link-arrow" aria-hidden="true">
+        <span className="btn-icon-roll btn-icon-roll--right">
+          <span className="btn-icon-primary">
+            <ExternalArrowIcon size={10} />
+          </span>
+          <span className="btn-icon-clone">
+            <ExternalArrowIcon size={10} />
+          </span>
+        </span>
+      </span>
+    </a>
+  );
+}
+
 interface WhiteModalShellProps {
   titleId: string;
   closeLabel: string;
@@ -498,6 +534,14 @@ export default function PortfolioModals() {
     activeModal?.type === 'case-study'
       ? en.projects.caseStudies[activeModal.slug]
       : null;
+  const isDesktopHero = Boolean(
+    activeCaseStudy && 'heroLayout' in activeCaseStudy && activeCaseStudy.heroLayout === 'desktop'
+  );
+  const isDesktopShots = Boolean(
+    activeCaseStudy &&
+      'screenshotLayout' in activeCaseStudy &&
+      activeCaseStudy.screenshotLayout === 'desktop'
+  );
   const currentLightboxCert = lightboxState ? lightboxState.items[lightboxState.index] : null;
 
   return createPortal(
@@ -662,11 +706,11 @@ export default function PortfolioModals() {
                 </div>
               ) : (
                 <img
-                  className="pm-cs-hero"
+                  className={`pm-cs-hero${isDesktopHero ? ' pm-cs-hero--desktop' : ''}`}
                   src={activeCaseStudy.heroImageWebp}
                   alt={activeCaseStudy.heroAlt}
-                  width={1400}
-                  height={800}
+                  width={isDesktopHero ? 1460 : 1400}
+                  height={isDesktopHero ? 940 : 800}
                   decoding="async"
                 />
               )}
@@ -676,7 +720,9 @@ export default function PortfolioModals() {
                 activeCaseStudy.screenshots.length > 0 && (
                   <section className="pm-cs-section pm-cs-gallery-section">
                     <h3>App Screenshots</h3>
-                    <div className="pm-cs-screenshots">
+                    <div
+                      className={`pm-cs-screenshots${isDesktopShots ? ' pm-cs-screenshots--desktop' : ''}`}
+                    >
                       {activeCaseStudy.screenshots.map((shot) => (
                         <figure key={shot.src} className="pm-cs-shot-card">
                           <div className="pm-cs-shot-frame">
@@ -738,6 +784,23 @@ export default function PortfolioModals() {
                     </span>
                   ))}
                 </div>
+                {(activeCaseStudy.links.github || activeCaseStudy.links.demo) && (
+                  <div className="pm-cs-links">
+                    {activeCaseStudy.links.github && (
+                      <CaseStudyLinkButton
+                        href={activeCaseStudy.links.github}
+                        label={activeCaseStudy.githubLabel}
+                      />
+                    )}
+                    {activeCaseStudy.links.demo && (
+                      <CaseStudyLinkButton
+                        href={activeCaseStudy.links.demo}
+                        label={activeCaseStudy.demoLabel}
+                        primary
+                      />
+                    )}
+                  </div>
+                )}
               </footer>
             </WhiteModalShell>
           )}
