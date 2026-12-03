@@ -569,6 +569,13 @@
   background: #f4f7fc;
 }
 
+.pm-cs-hero--desktop {
+  height: auto;
+  object-fit: contain;
+  background: #0d111a;
+  border-color: #d5e0f6;
+}
+
 .pm-cs-video-wrap {
   margin-top: 28px;
   overflow: hidden;
@@ -596,6 +603,8 @@
 }
 
 .pm-cs-shot-card {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 14px;
   border: 1px solid #e2e8f4;
@@ -605,6 +614,7 @@
 
 .pm-cs-shot-frame {
   display: flex;
+  align-items: center;
   justify-content: center;
   padding: 14px;
   border-radius: 12px;
@@ -614,11 +624,25 @@
 .pm-cs-shot-frame img {
   display: block;
   width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 390px;
   border-radius: 16px;
   border: 1px solid rgba(169, 186, 242, 0.25);
   box-shadow: 0 12px 26px rgba(3, 8, 22, 0.42);
+}
+
+.pm-cs-screenshots--desktop .pm-cs-shot-frame {
+  padding: 8px;
+  background: #0b1224;
+}
+
+.pm-cs-screenshots--desktop .pm-cs-shot-frame img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 8px;
+  border-color: rgba(169, 186, 242, 0.2);
 }
 
 .pm-cs-shot-card figcaption {
@@ -741,6 +765,95 @@
   font-weight: 600;
 }
 
+.pm-cs-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pm-cs-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 4px 6px 4px 14px;
+  border: 1px solid #dce5f4;
+  border-radius: 9999px;
+  background-color: #f8faff;
+  color: #151b54;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  --btn-fill-bg: #162458;
+  --btn-fill-image: radial-gradient(
+    120% 110% at 30% 100%,
+    rgba(169, 186, 242, 0.28) 0%,
+    #25429e 48%,
+    #101b47 100%
+  );
+  --btn-hover-color: #f5f8ff;
+  --btn-hover-border: #162458;
+  --btn-hover-shadow: 0 8px 22px rgba(21, 27, 84, 0.22), 0 0 18px rgba(65, 105, 225, 0.2);
+}
+
+.pm-cs-link-btn--primary {
+  border-color: #162458;
+  background-color: #162458;
+  color: #f5f8ff;
+  --btn-fill-bg: #4169e1;
+  --btn-fill-image: radial-gradient(
+    120% 110% at 30% 100%,
+    rgba(169, 186, 242, 0.32) 0%,
+    #355ce0 48%,
+    #1b3488 100%
+  );
+  --btn-hover-color: #ffffff;
+  --btn-hover-border: #4169e1;
+  --btn-hover-shadow: 0 8px 24px rgba(65, 105, 225, 0.34), 0 0 18px rgba(65, 105, 225, 0.26);
+}
+
+.pm-cs-link-btn:active {
+  transform: scale(0.97);
+}
+
+.pm-cs-link-arrow {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f4;
+  background: #ffffff;
+  color: #4169e1;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-cs-link-btn--primary .pm-cs-link-arrow {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pm-cs-link-btn:hover .pm-cs-link-arrow {
+    background: #4169e1;
+    border-color: #4169e1;
+    color: #ffffff;
+  }
+
+  .pm-cs-link-btn--primary:hover .pm-cs-link-arrow {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #162458;
+  }
+}
+
 /* ==========================================================================
    Responsive Modal Rules
    ========================================================================== */
@@ -814,6 +927,8 @@
   .pm-cert-thumb-btn,
   .pm-credential-btn,
   .pm-credential-arrow,
+  .pm-cs-link-btn,
+  .pm-cs-link-arrow,
   .pm-lightbox-nav,
   .pm-tool-chip {
     transition-duration: 0.01ms !important;

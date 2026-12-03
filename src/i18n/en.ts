@@ -7,7 +7,7 @@ export type Certificate = {
   credentialUrl?: string;
 };
 
-export type CaseStudySlug = "red-carpet" | "pool-up" | "infinite-towers";
+export type CaseStudySlug = "red-carpet" | "pool-up" | "infinite-towers" | "cardforge-studio";
 
 export type CaseStudy = {
   slug: CaseStudySlug;
@@ -22,7 +22,9 @@ export type CaseStudy = {
   heroImage: string;
   heroImageWebp: string;
   heroAlt: string;
+  heroLayout?: "cover" | "desktop";
   heroVideo?: string;
+  screenshotLayout?: "portrait" | "desktop";
   screenshots?: readonly { src: string; alt: string; caption: string }[];
   closeLabel: string;
   closeAriaLabel: string;
@@ -149,7 +151,7 @@ export const en = {
     keywords: ["SCALABLE", "USER-CENTRIC", "FUNCTIONAL", "RELIABLE"],
     featuredCard: {
       badge: "FEATURED PROJECT",
-      count: "01 / 03",
+      count: "01 / 04",
       title: "Red Carpet",
       summary:
         "Multi-role wedding planning marketplace & admin dashboard built with React Native, TypeScript, and Supabase.",
@@ -273,6 +275,9 @@ export const en = {
   projects: {
     eyebrow: "Selected work",
     title: "What I did",
+    headerName: "Francis Enterina",
+    headerRole: "Software Developer",
+    headerCta: "My Case Studies",
     intro:
       "A small selection of collaborations, experiments, and digital products made with thoughtful people.",
     items: [
@@ -300,6 +305,18 @@ export const en = {
         tags: ["React Native", "TypeScript", "Supabase", "Expo"],
         preview: "preview-pool-up",
         previewImage: "/Projects/pool-up-logo.png",
+        previewPhones: [
+          {
+            src: "/Projects/pool-up-logo.png",
+            alt: "Pool Up splash screen",
+            fit: "contain",
+          },
+          {
+            src: "/Projects/pool-up-map.jpg",
+            alt: "Pool Up interactive billiards hall map and match rooms",
+            fit: "cover",
+          },
+        ],
         previewVideo: "/Projects/pool-up-promo.mp4",
         previewIsLogo: true,
         year: "2026",
@@ -318,6 +335,20 @@ export const en = {
         previewImage: "/Projects/infinite-towers.jpg",
         year: "2026",
         href: "/projects/infinite-towers",
+        linkLabel: "View case study",
+      },
+      {
+        slug: "cardforge-studio" as CaseStudySlug,
+        title: "CardForge Studio",
+        category: "Desktop app · creative studio & local API",
+        status: "Shipped",
+        description:
+          "A standalone Windows desktop studio for creating and organizing custom TCG card batches—combining a Canva-style visual library, live CardConjurer editor with custom canvas gestures, persistent multi-tab browser, and a local REST API for AI automation.",
+        tags: ["Electron", "Node.js", "JavaScript", "REST API", "Desktop App"],
+        preview: "preview-cardforge-studio",
+        previewImage: "/Projects/cardforge-library.png",
+        year: "2026",
+        href: "/projects/cardforge-studio",
         linkLabel: "View case study",
       },
     ],
@@ -626,6 +657,132 @@ export const en = {
         githubLabel: "View GitHub",
         demoLabel: "Live demo",
         links: { github: "", demo: "" },
+      },
+      "cardforge-studio": {
+        slug: "cardforge-studio",
+        status: "Shipped",
+        pageTitle: "CardForge Studio | Custom TCG Card Desktop Studio Case Study",
+        pageDescription:
+          "CardForge Studio is a standalone Windows desktop app built with Electron and Node.js featuring a visual batch library, live CardConjurer editor, persistent multi-tab browser, and local REST API for AI-assisted card creation.",
+        canonicalUrl: "https://francisenterina.work/projects/cardforge-studio",
+        backLabel: "Back to projects",
+        eyebrow: "Case study",
+        title: "CardForge Studio",
+        tagline:
+          "A standalone Windows desktop studio for custom TCG card production—uniting a Canva-style batch library, live CardConjurer editor with precision art gestures, persistent multi-tab browser, and a local REST API for AI workflows.",
+        heroImage: "/Projects/cardforge-library.png",
+        heroImageWebp: "/Projects/cardforge-library.png",
+        heroAlt: "CardForge Studio desktop application showing the Batches & Library visual card gallery",
+        heroLayout: "desktop",
+        screenshotLayout: "desktop",
+        screenshots: [
+          {
+            src: "/Projects/cardforge-library.png",
+            alt: "CardForge Studio Batches and Library workspace with custom MTG cards, status badges, and batch filters",
+            caption: "Canva-style Batches & Library gallery with style/status filters and chronological sorting",
+          },
+          {
+            src: "/Projects/cardforge-editor.png",
+            alt: "CardForge Studio live Card Editor hosting CardConjurer with a custom gold creature card loaded",
+            caption: "Embedded live CardConjurer editor with custom scroll-zoom, bounded art panning & one-click Save to Batch",
+          },
+          {
+            src: "/Projects/cardforge-browser.png",
+            alt: "CardForge Studio persistent multi-tab embedded browser displaying Scryfall alongside Canva and Google tabs",
+            caption: "Persistent Edge-style multi-tab browser for Scryfall, Canva references & order spreadsheets",
+          },
+          {
+            src: "/Projects/cardforge-api-modal.png",
+            alt: "CardForge Studio Direct Local API and Agent Access modal showing localhost REST endpoints",
+            caption: "Built-in Local REST API (127.0.0.1:47821) for direct AI assistant & CLI card automation",
+          },
+        ],
+        closeLabel: "Close",
+        closeAriaLabel: "Close CardForge Studio case study",
+        meta: [
+          { label: "Platform", value: "Windows Desktop (Portable .exe)" },
+          { label: "Role", value: "Product Designer & Desktop Developer" },
+          { label: "Year", value: "2026" },
+          { label: "Focus", value: "Batch Studio, Canvas UX & Local API" },
+        ],
+        columns: [
+          {
+            label: "The brief",
+            text: "Fulfilling high-volume custom TCG card commissions meant juggling Discord order threads, spreadsheets, Canva reference boards, and browser-based CardConjurer tabs—leading to lost saves, repetitive setup, and clunky artwork positioning.",
+          },
+          {
+            label: "What I built",
+            text: "I designed and shipped a standalone Windows desktop studio in a frameless dark-blue shell—combining a Canva-style batch library, a live CardConjurer editor with rewritten art gestures, a persistent multi-tab reference browser, and a local automation API.",
+          },
+          {
+            label: "System design",
+            text: "Engineered with Electron WebContentsView isolation, persistent local disk storage, injected pointer/wheel canvas controls, and a zero-dependency Node.js REST server (127.0.0.1:47821) paired with an offline-capable CLI so AI agents can push cards directly without browser automation.",
+          },
+        ],
+        rolesHeading: "Three pillars of the studio",
+        roles: [
+          {
+            title: "Batch Order Library",
+            description:
+              "Organize commissions into exportable batches, filter by frame style or production status, sort chronologically, and duplicate past cards as reusable templates.",
+          },
+          {
+            title: "Precision Live Editor",
+            description:
+              "Edit cards live inside the full CardConjurer engine with cursor-anchored scroll-wheel art zoom, bounded click-and-drag panning, Ctrl+Scroll UI scaling, and instant Ctrl+S batch saves.",
+          },
+          {
+            title: "AI-Ready Local API & Browser",
+            description:
+              "Keep Scryfall, Canva, and order sheets open in persistent tabs—or let AI assistants and CLI scripts create batches, hydrate artwork, and open cards live via localhost.",
+          },
+        ],
+        featuresHeading: "Key features",
+        features: [
+          {
+            number: "01",
+            title: "Canva-Style Batches & Visual Gallery",
+            description:
+              "Manage custom card orders in renameable batches with live thumbnails, search, style/status filters, and chronological sorting.",
+          },
+          {
+            number: "02",
+            title: "Conflict-Free Canvas Art Gestures",
+            description:
+              "Custom pointer and wheel controller enabling cursor-centered artwork zoom, strict art-box drag panning, and double-click auto-fit.",
+          },
+          {
+            number: "03",
+            title: "Local REST API & Offline-Capable CLI",
+            description:
+              "Built-in HTTP server (127.0.0.1:47821) and Node CLI let AI agents and scripts create batches, push structured cards, and focus them live in the editor.",
+          },
+          {
+            number: "04",
+            title: "Persistent Multi-Tab Browser",
+            description:
+              "Edge-style embedded browser with saved tabs and shortcuts (Ctrl+T, Ctrl+W, Ctrl+Tab) for Scryfall, Canva references, and Google Sheets.",
+          },
+          {
+            number: "05",
+            title: "One-Click Save & High-Res PNG Export",
+            description:
+              "Capture thumbnails back to the batch with Ctrl+S, persist custom Collector artist/year defaults, and export print-ready PNGs or .cardconjurer bundles.",
+          },
+          {
+            number: "06",
+            title: "Zero-Setup Portable Windows Release",
+            description:
+              "Packaged with Electron Builder as a standalone Windows portable .exe on GitHub Releases—ready to pin to the taskbar with no coding tools required.",
+          },
+        ],
+        tags: ["Electron", "Node.js", "JavaScript", "HTML/CSS", "REST API", "Electron Builder"],
+        githubLabel: "View GitHub",
+        demoLabel: "Download Release",
+        links: {
+          github: "https://github.com/fenterina/CardForge-Studio",
+          demo: "https://github.com/fenterina/CardForge-Studio/releases/latest",
+        },
       },
     } satisfies Record<CaseStudySlug, CaseStudy>,
     redCarpetCaseStudy: {

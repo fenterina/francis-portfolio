@@ -5,9 +5,18 @@ import { en } from '../i18n/en';
 <section class="section projects" id="projects">
   <div class="container">
     <div class="projects-top">
-      <div>
-        <h2 class="section-heading">{en.projects.title}</h2>
-      </div>
+      <h2 class="projects-editorial-heading">
+        <span class="projects-brand">{en.projects.headerName}</span>
+        <span class="projects-sep" aria-hidden="true">|</span>
+        <span class="projects-role">{en.projects.headerRole}</span>
+        <span class="projects-sep" aria-hidden="true">|</span>
+        <span class="projects-cta">
+          <span>{en.projects.headerCta}</span>
+          <svg class="projects-cta-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.75v10.5m0 0-3.75-3.75M8 13.25l3.75-3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </h2>
     </div>
     <div class="project-grid">
       {
@@ -15,7 +24,10 @@ import { en } from '../i18n/en';
           const isCaseStudy = Boolean(project.slug);
           const isExternalLink = project.href.startsWith('http');
           const isWip = project.status === 'In Development';
-          const isLogo = 'previewIsLogo' in project && Boolean(project.previewIsLogo);
+          const previewPhones =
+            'previewPhones' in project && Array.isArray(project.previewPhones)
+              ? project.previewPhones
+              : null;
           const promoVideo =
             'previewVideo' in project && typeof project.previewVideo === 'string'
               ? project.previewVideo
@@ -29,15 +41,34 @@ import { en } from '../i18n/en';
               data-promo-card={promoVideo ? '' : undefined}
               tabindex={isCaseStudy ? 0 : undefined}
             >
-              <div class={`project-preview ${project.preview}${isLogo ? ' project-preview--logo' : ''}`}>
-                <img
-                  class={`project-card-image${isLogo ? ' project-card-image--logo' : ''}`}
-                  src={project.previewImage}
-                  alt=""
-                  aria-hidden="true"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
+              <div class={`project-preview ${project.preview}${previewPhones ? ' project-preview--phones' : ''}`}>
+                {previewPhones ? (
+                  <div class="project-phone-showcase" aria-hidden="true">
+                    {previewPhones.map((phone, phoneIdx) => (
+                      <div class={`project-phone-device project-phone-device--${phoneIdx === 0 ? 'left' : 'right'}`}>
+                        <div class="project-phone-screen">
+                          <span class="project-phone-island" />
+                          <img
+                            class={`project-phone-img project-phone-img--${phone.fit}`}
+                            src={phone.src}
+                            alt=""
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <img
+                    class="project-card-image"
+                    src={project.previewImage}
+                    alt=""
+                    aria-hidden="true"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                )}
                 {promoVideo && (
                   <video
                     class="project-card-video"
@@ -49,12 +80,6 @@ import { en } from '../i18n/en';
                     preload="metadata"
                     aria-hidden="true"
                   />
-                )}
-                {isWip && (
-                  <span class="project-status-badge" aria-hidden="true">
-                    <span class="project-status-dot" />
-                    {project.status}
-                  </span>
                 )}
                 {promoVideo && (
                   <button
@@ -76,32 +101,36 @@ import { en } from '../i18n/en';
                 )}
               </div>
               <div class="project-body">
-                <div class="project-meta">
-                  <span>{project.category}</span>
-                  {isCaseStudy || isExternalLink ? (
-                    <a
-                      href={project.href}
-                      target={isExternalLink ? '_blank' : undefined}
-                      rel={isExternalLink ? 'noreferrer' : undefined}
-                      data-project-trigger={isCaseStudy ? project.slug : undefined}
-                    >
-                      <span>{project.linkLabel}</span>
-                      <svg class="icon-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        {isExternalLink ? (
-                          <path d="M4.75 11.25 11.25 4.75m0 0H5.75m5.5 0v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                        ) : (
-                          <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                        )}
-                      </svg>
-                    </a>
-                  ) : (
-                    <span class="project-status-label">{project.linkLabel}</span>
+                <div class="project-heading-row">
+                  <h3 class="project-title">
+                    {isCaseStudy || isExternalLink ? (
+                      <a
+                        class="project-title-link"
+                        href={project.href}
+                        target={isExternalLink ? '_blank' : undefined}
+                        rel={isExternalLink ? 'noreferrer' : undefined}
+                        data-project-trigger={isCaseStudy ? project.slug : undefined}
+                      >
+                        {project.title}
+                      </a>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
+                  {isWip && (
+                    <span class="project-wip-inline">
+                      <span class="project-status-dot" aria-hidden="true" />
+                      {project.status}
+                    </span>
                   )}
                 </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div class="tag-row">
-                  {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+                <div class="project-tags-line" aria-label="Technologies">
+                  {project.tags.map((tag, tagIdx) => (
+                    <>
+                      {tagIdx > 0 && <span class="project-tag-sep" aria-hidden="true">|</span>}
+                      <span class="project-tag-item">{tag}</span>
+                    </>
+                  ))}
                 </div>
               </div>
             </article>
